@@ -160,20 +160,19 @@ a {
 }
 
 .label {
-    font-size: 10px;
-    /* Робимо на 1px дрібнішим */
-    letter-spacing: 0.2em;
-    /* Розширюємо відстань між літерами */
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: var(--text-muted);
-    opacity: 0.7;
-    /* Приглушуємо колір, щоб зробити їх "тихими" */
+    color: var(--accent-green);
+    opacity: 0.95;
     margin-bottom: 24px;
     display: flex;
     align-items: center;
     gap: 8px;
     justify-content: flex-start;
 }
+
 
 .label.center {
     justify-content: center;
@@ -3567,10 +3566,10 @@ html {
 .hero h2.hero-subtitle {
     font-family: var(--font-serif) !important;
     font-weight: 400 !important;
-    font-style: italic !important;
     font-size: 1.45rem !important;
     line-height: 1.35 !important;
-    color: #2C2C27 !important;
+    font-style: normal !important;
+color: var(--text-dark) !important;
     letter-spacing: -0.005em !important;
     max-width: 760px !important;
     margin: 10px auto 22px !important;
@@ -3882,5 +3881,75 @@ html {
     .hero-tag {
         padding: 8px 16px;
         font-size: 13px; /* Трохи менший шрифт для мобільного */
+    }
+}
+
+
+
+.hero-eyebrow {
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-green);
+    margin: 0 auto 14px;
+    line-height: 1.5;
+    text-wrap: balance;
+}
+
+/* Трохи зменшуємо відступ під картинкою, щоб перший екран не розтягувався */
+.hero-editorial-image {
+    margin-bottom: 22px;
+}
+
+@media (max-width: 768px) {
+    .hero-eyebrow {
+        font-size: 10px;
+        letter-spacing: 0.13em;
+        margin-bottom: 12px;
+        max-width: 34ch;
+    }
+}
+
+
+.hero-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 28px;
+    margin-top: 8px;
+    border-radius: 100px;
+    background: var(--bg-card);
+    border: 1px solid rgba(104, 122, 108, 0.35);
+    color: var(--text-dark);
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-style: italic;
+    letter-spacing: 0.01em;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+    transition: var(--transition);
+}
+
+[data-theme="dark"] .hero-cta {
+    border-color: rgba(158, 172, 156, 0.3);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+@media (hover: hover) {
+    .hero-cta:hover {
+        background: var(--bg-sage);
+        border-color: var(--accent-green);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-cta {
+        padding: 11px 24px;
+        font-size: 16px;
+        margin-top: 0;
     }
 }
