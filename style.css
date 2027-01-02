@@ -5042,3 +5042,397 @@ color: var(--text-dark) !important;
         transform: translate(-6px, 7px) rotate(-1.3deg) scale(0.96);
     }
 }
+
+
+
+
+/* ========================================================= */
+/* МОБІЛЬНА ЕРГОНОМІКА, КНОПКА В ABOUT ТА ХРЕСТИК ПАНЕЛЕЙ    */
+/* ========================================================= */
+
+/* 1. Виразна кнопка «Більше про мій шлях та підхід» без курсивного злиття */
+.about-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border-radius: 100px;
+    background: var(--bg-card);
+    border: 1px solid rgba(0, 0, 0, 0.14);
+    color: var(--text-dark);
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+[data-theme="dark"] .about-more-btn {
+    border-color: rgba(255, 255, 255, 0.16);
+}
+
+@media (hover: hover) {
+    .about-more-btn:hover {
+        border-color: var(--accent-warm);
+        background: var(--bg-photo);
+        transform: translateY(-2px);
+    }
+}
+
+/* 2. Хрестик панелей (Журнал + Головна): завжди на екрані й темніє при скролі */
+.close-panel {
+    position: sticky;
+    top: 20px;
+    right: auto;
+    margin: 20px 20px -68px auto;
+    background: rgba(252, 252, 249, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    transition: background-color 0.35s ease, color 0.35s ease,
+                border-color 0.35s ease, box-shadow 0.35s ease,
+                opacity 0.35s ease, transform 0.35s ease;
+}
+
+[data-theme="dark"] .close-panel {
+    background: rgba(26, 25, 24, 0.85);
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.side-panel.is-scrolled .close-panel {
+    background: rgba(28, 28, 25, 0.88);
+    color: #FCFCF9;
+    border-color: transparent;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+[data-theme="dark"] .side-panel.is-scrolled .close-panel {
+    background: rgba(242, 240, 235, 0.9);
+    color: #151413;
+}
+
+/* 3. Мобільний Hero (кнопки одразу в першому екрані + повітря) і компактні картки */
+@media (max-width: 768px) {
+    .close-panel {
+        top: 14px;
+        margin: 14px 14px -54px auto;
+    }
+
+    .section-fullscreen.hero.hero-editorial {
+        padding: 84px 0 32px !important;
+    }
+
+    .hero-split {
+        gap: 18px;
+    }
+
+    .hero-visual {
+        max-width: 164px;
+    }
+
+    .hero-portrait {
+        aspect-ratio: 1 / 1;
+        border-radius: 20px;
+    }
+
+    .hero-caption {
+        font-size: 12px;
+        margin-top: 8px;
+    }
+
+    .hero-editorial .editorial-kicker {
+        margin-bottom: 10px;
+        font-size: 10px;
+    }
+
+    .hero-editorial h1.drift-text {
+        font-size: clamp(24px, 6.8vw, 30px) !important;
+        line-height: 1.15 !important;
+        margin-bottom: 12px !important;
+    }
+
+    .hero-editorial p.hero-text {
+        font-size: 14.5px !important;
+        line-height: 1.5 !important;
+        max-width: 34ch !important;
+        margin-bottom: 20px !important;
+    }
+
+    .hero-btn-primary,
+    .hero-btn-secondary {
+        padding: 12px 20px;
+        font-size: 13.5px;
+    }
+
+    /* Картки форматів – вміщаються цілком в один екран */
+    .formats-grid .card {
+        padding: 24px 22px !important;
+    }
+
+    .formats-grid .card-header {
+        margin-bottom: 12px;
+    }
+
+    .formats-grid .card-image {
+        height: 155px;
+        margin-bottom: 16px;
+    }
+
+    .formats-grid .card h3 {
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+
+    .formats-grid .card p {
+        font-size: 14.5px;
+        line-height: 1.52;
+        margin-bottom: 10px;
+    }
+
+    .formats-grid .card p:last-of-type {
+        margin-bottom: 18px;
+    }
+
+    .formats-grid .card-footer {
+        padding-top: 14px;
+    }
+
+    /* Трохи компактніше фото в «Про автора» на телефоні */
+    .about-editorial .author-photo {
+        max-width: 280px;
+        aspect-ratio: 4 / 4.4;
+        margin: 0 auto !important;
+    }
+}
+
+
+
+
+/* ========================================================= */
+/* МОБІЛЬНИЙ HERO ЯК НА РЕФЕРЕНСІ (ЛІВЕ ВИРІВНЮВАННЯ)        */
+/* ========================================================= */
+@media (max-width: 819px) {
+    .section-fullscreen.hero.hero-editorial {
+        padding: 96px 0 40px !important;
+        text-align: left !important;
+    }
+
+    .hero-split {
+        gap: 28px;
+    }
+
+    /* Повноцінний виразний портрет, а не маленька іконка */
+    .hero-visual {
+        order: -1;
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+        align-items: flex-start;
+    }
+
+    .hero-portrait {
+        aspect-ratio: 4 / 4.5;
+        border-radius: 22px;
+    }
+
+    .hero-caption {
+        width: 100%;
+        text-align: center;
+        font-size: 12.5px;
+        margin-top: 10px;
+    }
+
+    .hero-copy {
+        align-items: flex-start;
+    }
+
+    .hero-editorial .editorial-kicker {
+        margin-bottom: 14px;
+    }
+
+    .hero-editorial h1.drift-text {
+        font-size: clamp(30px, 8.2vw, 38px) !important;
+        line-height: 1.12 !important;
+        margin-bottom: 18px !important;
+    }
+
+    .hero-editorial p.hero-text {
+        font-size: 16px !important;
+        line-height: 1.6 !important;
+        max-width: none !important;
+        margin-bottom: 26px !important;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .hero-btn-primary,
+    .hero-btn-secondary {
+        padding: 14px 28px;
+        font-size: 15px;
+    }
+}
+
+/* ========================================================= */
+/* ДЕЛІКАТНА ПРУЖНА ПОЯВА ЕЛЕМЕНТІВ ПРИ СКРОЛІ               */
+/* ========================================================= */
+.reveal-spring {
+    transition: opacity 0.65s ease,
+                transform 0.75s cubic-bezier(0.22, 1.08, 0.36, 1);
+}
+
+/* Зсув діє лише ДО появи, щоб потім не конфліктувати з hover карток */
+.reveal-spring:not(.in-view) {
+    opacity: 0;
+    transform: translateY(24px) scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal-spring:not(.in-view) {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+
+/* ========================================================= */
+/* ЕЛЕГАНТНИЙ МОБІЛЬНИЙ HERO (КВАДРАТНИЙ ПОРТРЕТ + ПІДПИС)   */
+/* ========================================================= */
+.hero-portrait {
+    border: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .hero-portrait {
+    border-color: rgba(255, 255, 255, 0.09);
+}
+
+.hero-portrait picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+@media (max-width: 819px) {
+    .section-fullscreen.hero.hero-editorial {
+        padding: 112px 0 48px !important; /* було 92px 0 36px – більше повітря зверху й знизу */
+        text-align: left !important;
+    }
+
+    .hero-split {
+        grid-template-columns: 1fr;
+        gap: 36px; /* було 26px – чиста пауза між фото й заголовком */
+    }
+
+    .hero-visual {
+        order: -1;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 20px; /* трохи більше повітря між фото та ім’ям */
+    }
+
+    .hero-portrait {
+        flex: 0 0 144px;
+        width: 144px;
+        height: 144px; /* гарантує чистий квадрат 1:1 */
+        aspect-ratio: 1 / 1 !important;
+        border-radius: 20px;
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.14);
+    }
+
+    .hero-portrait img {
+        object-position: center;
+    }
+
+    .hero-caption {
+        margin-top: 0;
+        width: auto;
+        flex: 1;
+        min-width: 0;
+        text-align: left;
+        font-style: normal;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .hero-caption-sep {
+        display: none;
+    }
+
+    .hero-caption-name {
+        font-family: var(--font-serif);
+        font-size: 19px;
+        font-weight: 500;
+        line-height: 1.2;
+        color: var(--text-dark);
+    }
+
+    .hero-caption-role {
+        font-family: var(--font-sans);
+        font-size: 13px;
+        line-height: 1.45;
+        color: var(--text-muted);
+    }
+
+    /* Текст і кнопки на одній лівій осі – поміщаються в перший екран */
+    .hero-copy {
+        align-items: flex-start;
+    }
+
+    .hero-editorial .editorial-kicker {
+        margin-bottom: 12px;
+    }
+
+    .hero-editorial h1.drift-text {
+        font-size: clamp(28px, 7.8vw, 35px) !important;
+        line-height: 1.13 !important;
+        margin-bottom: 14px !important;
+    }
+
+
+    .hero-editorial p.hero-text {
+        font-size: 15.5px !important;
+        line-height: 1.56 !important;
+        max-width: none !important;
+        margin-bottom: 28px !important; /* було 24px – легший перехід до кнопок */
+    }
+
+
+    .hero-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .hero-btn-primary,
+    .hero-btn-secondary {
+        padding: 13px 22px;
+        font-size: 14.5px;
+    }
+}
+
+/* Страховка для дуже вузьких екранів (до 360px) */
+@media (max-width: 360px) {
+    .hero-portrait {
+        flex: 0 0 124px;
+        width: 124px;
+    }
+
+    .hero-caption-name {
+        font-size: 17px;
+    }
+}

@@ -379,6 +379,17 @@ window.addEventListener('pageshow', function (event) {
 });
 </script>
 
+
+<script>
+    const scrollPanel = document.getElementById('universal-panel');
+    if (scrollPanel) {
+        scrollPanel.addEventListener('scroll', () => {
+            scrollPanel.classList.toggle('is-scrolled', scrollPanel.scrollTop > 40);
+        }, { passive: true });
+    }
+</script>
+
+
 </body>
 
 </html>

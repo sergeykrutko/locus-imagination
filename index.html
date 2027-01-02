@@ -136,14 +136,20 @@
             </div>
         </div>
 
-        <div class="hero-visual">
+                <div class="hero-visual">
             <div class="hero-portrait">
-                <img src="img/sk_psy.jpg" alt="Сергій Крутько – аналітично орієнтований психолог">
+                <picture>
+                    <source media="(max-width: 819px)" srcset="img/sk_psy-square.jpg">
+                    <img src="img/sk_psy.jpg" alt="Сергій Крутько – аналітично орієнтований психолог">
+                </picture>
             </div>
-            <div class="hero-caption">Сергій Крутько &middot; аналітично орієнтований психолог</div>
+            <div class="hero-caption">
+                <span class="hero-caption-name">Сергій Крутько</span>
+                <span class="hero-caption-sep"> &middot; </span>
+                <span class="hero-caption-role">аналітично орієнтований психолог</span>
+            </div>
         </div>
 
-    </div>
 </section>
 
 
@@ -311,9 +317,10 @@
 
 <p>Працюю з травматичним досвідом, кризовими станами й тривогою, втратою сенсів, емоційним виснаженням, труднощами у стосунках і межах, незрозумілими тілесними симптомами та повторюваними сценаріями – коли головою вже багато зрозуміло, а зрушити з місця не виходить. А також зі сновидіннями як простором для глибшого розуміння себе.</p>
             <p class="about-signoff">– іноді для початку достатньо просто принести свій стан або сон.</p>
-        <div style="margin-top: 22px;">
-    <button class="btn-quiet open-panel" data-target="panel-about">Більше про мій шлях та підхід &rarr;</button>
+        <div style="margin-top: 24px;">
+    <button class="about-more-btn open-panel" data-target="panel-about">Більше про мій шлях та підхід &rarr;</button>
 </div>
+
 
         </div>
     </div>
@@ -1370,6 +1377,39 @@
     })();
 </script>
 
+
+
+<script>
+    const scrollPanel = document.getElementById('universal-panel');
+    if (scrollPanel) {
+        scrollPanel.addEventListener('scroll', () => {
+            scrollPanel.classList.toggle('is-scrolled', scrollPanel.scrollTop > 40);
+        }, { passive: true });
+    }
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const targets = document.querySelectorAll(
+            ".formats-grid .card, .qual-card, .work-card, .conferences-list li, .review-deck, .course-card, .final-cta-card"
+        );
+
+        targets.forEach((el, index) => {
+            el.classList.add("reveal-spring");
+        });
+
+        const springObserver = new IntersectionObserver((entries, obs) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("in-view");
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
+
+        targets.forEach((el) => springObserver.observe(el));
+    });
+</script>
 
 
 
