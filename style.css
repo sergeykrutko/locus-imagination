@@ -861,13 +861,115 @@ a {
     }
 }
 
-@media (min-width: 1024px) {
-    .formats-grid {
-        grid-template-columns: repeat(3, 1fr);
-        /* Десктоп: строго 3 картки в ряд */
-        align-items: stretch;
+/* ========================================================= */
+/* ЄДИНА ГАРМОНІЙНА СІТКА (1000px) ДЛЯ ВСЬОГО САЙТУ          */
+/* ========================================================= */
+@media (min-width: 768px) {
+    .container {
+        max-width: 1000px;
+        padding: 40px 32px 24px;
+    }
+
+    #formats .section-intro {
+        max-width: none;
+        margin-bottom: 36px;
+    }
+
+    .section-header {
+        flex-direction: column;
+        gap: 14px;
+        align-items: flex-start;
+        text-align: left; 
+        justify-content: center;
+    }
+
+    .section-header h2 {
+        font-size: clamp(2.2rem, 3.5vw, 3rem);
+    }
+
+    .section-header > div:first-child,
+    .section-header > div:last-child {
+        flex: none;
+        padding: 0;
+    }
+
+    .section-header > div:last-child {
+        max-width: 740px;
+    }
+
+    .section-header p {
+        font-size: 17px;
+        line-height: 1.6;
     }
 }
+
+
+@media (min-width: 900px) {
+    .section-header h2 {
+        white-space: nowrap;
+    }
+
+    /* 3 колонки ідеально розкладають і 3 картки кваліфікації, і 9 карток досліджень */
+    .about-section .credentials-scroll {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+}
+
+/* Картки форматів – рівно в одну вертикальну лінію з рештою сайту */
+#formats {
+    scroll-margin-top: 110px;
+}
+
+.formats-grid {
+    max-width: none;
+    margin: 0;
+    padding: 0 0 40px;
+}
+
+.formats-grid .card {
+    padding: 36px 32px;
+}
+
+.formats-grid .card-header {
+    margin-bottom: 18px;
+}
+
+.formats-grid .card-image {
+    height: 200px;
+    margin: 0 0 24px 0;
+}
+
+.formats-grid .card h3 {
+    font-size: 30px;
+    line-height: 1.2;
+    margin: 0 0 16px 0;
+}
+
+.formats-grid .card p {
+    flex-grow: 0;
+    margin: 0 0 16px 0;
+}
+
+.formats-grid .card p:last-of-type {
+    flex-grow: 1;
+    margin-bottom: 28px;
+}
+
+@media (min-width: 1024px) {
+    .formats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+        align-items: stretch;
+    }
+
+    .formats-grid .card {
+        padding: 40px 38px;
+    }
+}
+
+
+
 
 
 /* М'які акцентні фони для карток (замість чорного) */
@@ -2680,7 +2782,7 @@ html {
     }
 
     .credential-card {
-        flex: 0 0 62vw !important;
+        flex: 0 0 82vw !important;
         /* 70vw дає трохи більше місця для довгих назв статей. Але можете змінити на ваші 59vw! */
         scroll-snap-align: center !important;
         /* Фіксуємо по центру при свайпі */
@@ -3951,5 +4053,992 @@ color: var(--text-dark) !important;
         padding: 11px 24px;
         font-size: 16px;
         margin-top: 0;
+    }
+}
+
+
+
+/* Робимо фінальний блок відкритим і легким, без дублювання зеленої плашки */
+.final-cta-section {
+    padding: 40px 0 72px;
+}
+
+.final-cta-card {
+    background: transparent;
+    border-radius: 0;
+    padding: 56px 20px 24px;
+    border-top: 1px solid var(--border-color);
+}
+
+.final-cta-card h2 {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    margin-bottom: 18px;
+}
+
+
+
+
+
+/* ========================================================= */
+/* ВІДГУКИ: КАМЕРНА СТОПКА КАРТОК                            */
+/* ========================================================= */
+.testimonials-section {
+    max-width: 100%;
+    padding: 56px 0 64px;
+    margin: 0 auto 24px;
+    border-top: 1px solid var(--border-color);
+    border-bottom: none;
+    overflow: visible;
+}
+
+.reviews-header {
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+.reviews-header h2 {
+    font-size: clamp(1.85rem, 3vw, 2.4rem) !important;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.review-deck {
+    position: relative;
+    display: grid;
+    max-width: 560px;
+    margin: 0 auto;
+    cursor: pointer;
+    user-select: none;
+}
+
+.review-slide {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-card);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 22px;
+    padding: 34px 36px 28px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.04);
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.95);
+    z-index: 0;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.4s ease,
+                box-shadow 0.4s ease;
+}
+
+[data-theme="dark"] .review-slide {
+    border-color: rgba(255, 255, 255, 0.09);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+/* Приховуємо текст у фонових картках, щоб проступали лише чисті краї аркушів */
+.review-slide > * {
+    opacity: 0;
+    transition: opacity 0.22s ease;
+}
+
+.review-slide.is-active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    z-index: 3;
+}
+
+.review-slide.is-active > * {
+    opacity: 1;
+    transition: opacity 0.35s ease 0.1s;
+}
+
+.review-slide.is-next {
+    opacity: 0.9;
+    transform: translate(12px, 6px) rotate(2deg) scale(0.98);
+    z-index: 2;
+}
+
+.review-slide.is-prev {
+    opacity: 0.7;
+    transform: translate(-12px, 8px) rotate(-2deg) scale(0.96);
+    z-index: 1;
+}
+
+.review-quote {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.35;
+    color: var(--text-dark);
+    margin-bottom: 14px;
+}
+
+.review-text {
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--text-muted);
+    margin: 0 0 24px 0;
+    flex-grow: 1;
+}
+
+.review-author {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 15px;
+    color: var(--accent-green);
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color);
+}
+
+.reviews-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.testimonials-arrow {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--text-dark);
+    font-size: 16px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+@media (hover: hover) {
+    .testimonials-arrow:hover {
+        border-color: var(--accent-green);
+        background: var(--bg-sage);
+    }
+}
+
+@media (max-width: 768px) {
+    .testimonials-section {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding: 48px 0 40px !important;
+    }
+
+    .review-deck {
+        margin: 0 8px;
+    }
+
+    .review-slide {
+        padding: 26px 22px 22px;
+    }
+
+    .review-slide.is-next {
+        transform: translate(6px, 5px) rotate(1.4deg) scale(0.98);
+    }
+
+    .review-slide.is-prev {
+        transform: translate(-6px, 7px) rotate(-1.4deg) scale(0.96);
+    }
+}
+
+
+
+/* ========================================================= */
+/* РЕДАКЦІЙНИЙ БЛОК «ПРО АВТОРА» ТА КАРТКИ КВАЛІФІКАЦІЇ      */
+/* ========================================================= */
+:root {
+    --accent-warm: #B86B4B;
+}
+
+[data-theme="dark"] {
+    --accent-warm: #D99374;
+}
+
+/* Фірмовий підпис із короткою теракотовою рискою */
+.editorial-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-warm);
+    margin-bottom: 18px;
+}
+
+.editorial-kicker::before {
+    content: '';
+    display: inline-block;
+    width: 18px;
+    height: 1.5px;
+    background-color: var(--accent-warm);
+}
+
+/* Чиста 2-колонкова сітка замість float */
+.about-editorial {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 36px;
+    align-items: start;
+}
+
+.about-editorial .author-photo {
+    float: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    aspect-ratio: 3 / 4;
+    border-radius: 20px;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.08);
+}
+
+@media (min-width: 820px) {
+    .about-editorial {
+        grid-template-columns: 350px 1fr;
+        gap: 52px;
+    }
+
+    .author-photo-wrap {
+        position: sticky;
+        top: 110px;
+    }
+}
+
+
+.about-editorial .about-content h2 {
+    font-size: clamp(2.2rem, 3.6vw, 3rem);
+    margin: 0 0 10px 0;
+    line-height: 1.1;
+}
+
+.about-editorial .subtitle {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.about-editorial .about-content p {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--text-dark);
+    opacity: 0.84;
+    margin: 0 0 16px 0;
+    max-width: 62ch;
+}
+
+.about-editorial .about-content p.about-lead {
+    font-size: 16.5px;
+    opacity: 0.96;
+    line-height: 1.62;
+}
+
+.about-editorial .about-content p.about-signoff {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 17px;
+    color: var(--accent-warm);
+    opacity: 1;
+    margin-top: 22px;
+    margin-bottom: 0;
+}
+
+/* Оновлені картки кваліфікації та наукових робіт */
+.about-section .credentials-wrapper {
+    margin-top: 64px;
+}
+
+@media (min-width: 900px) {
+    .about-section .credentials-scroll.qual-grid,
+    .about-section .credentials-scroll.works-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 18px;
+    }
+}
+
+.about-section .qual-card,
+.about-section .work-card {
+    background: var(--bg-photo);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 22px 22px 24px;
+    box-shadow: none;
+}
+
+[data-theme="dark"] .about-section .qual-card,
+[data-theme="dark"] .about-section .work-card {
+    background: var(--bg-card);
+}
+
+.about-section .qual-card:hover,
+.about-section .work-card:hover {
+    border-color: rgba(184, 107, 75, 0.35);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.04);
+}
+
+.qual-card {
+    display: flex;
+    flex-direction: row !important;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.qual-card[data-cert] {
+    cursor: pointer;
+}
+
+.cred-thumb {
+    flex: 0 0 54px;
+    width: 54px;
+    height: 68px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.07);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+}
+
+.cred-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.cred-thumb-badge {
+    font-family: var(--font-serif);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-align: center;
+    line-height: 1.25;
+    color: var(--accent-green);
+    background: var(--bg-sage);
+}
+
+.cred-body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.cred-meta {
+    font-family: var(--font-sans);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-warm);
+    margin-bottom: 6px;
+}
+
+.qual-card .deg,
+.work-card .deg {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.qual-card .uni,
+.work-card .uni {
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--text-muted);
+}
+
+/* Компактний двоколонковий каталог конференцій */
+.conferences-block {
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border-color);
+}
+
+.conferences-title {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+}
+
+.conferences-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px 36px;
+}
+
+@media (min-width: 768px) {
+    .conferences-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.conferences-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.conf-year {
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--accent-warm);
+    flex-shrink: 0;
+    min-width: 34px;
+}
+
+.conf-name {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    line-height: 1.35;
+    color: var(--text-dark);
+    margin-bottom: 3px;
+}
+
+.conf-org {
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: var(--text-muted);
+}
+
+
+
+/* ========================================================= */
+/* РЕДАКЦІЙНИЙ ПЕРШИЙ ЕКРАН (HERO SPLIT)                     */
+/* ========================================================= */
+.section-fullscreen.hero.hero-editorial {
+    min-height: auto;
+    text-align: left;
+    padding: 124px 0 56px;
+    overflow: visible;
+}
+
+.hero-editorial::before,
+.hero-editorial::after {
+    display: none;
+}
+
+.hero-split {
+    display: grid;
+    grid-template-columns: 1.18fr 0.82fr;
+    gap: 56px;
+    align-items: center;
+}
+
+.hero-editorial .editorial-kicker {
+    margin-bottom: 18px;
+}
+
+.hero-editorial h1.drift-text {
+    font-size: clamp(2.35rem, 3.8vw, 3.25rem) !important;
+    line-height: 1.1 !important;
+    letter-spacing: -0.025em;
+    margin: 0 0 22px 0 !important;
+}
+
+.hero-editorial h1 i {
+    color: var(--accent-warm);
+    font-style: italic;
+}
+
+.hero-editorial p.hero-text {
+    font-family: var(--font-sans) !important;
+    font-size: 16.5px !important;
+    line-height: 1.65 !important;
+    color: var(--text-muted) !important;
+    max-width: 48ch !important;
+    margin: 0 0 32px 0 !important;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.hero-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 28px;
+    border-radius: 100px;
+    background: var(--accent-warm);
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    border: 1px solid transparent;
+    box-shadow: 0 8px 22px rgba(184, 107, 75, 0.22);
+    transition: var(--transition);
+}
+
+[data-theme="dark"] .hero-btn-primary {
+    color: #151413;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+}
+
+.hero-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 26px;
+    border-radius: 100px;
+    background: var(--bg-card);
+    color: var(--text-dark);
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+[data-theme="dark"] .hero-btn-secondary {
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+@media (hover: hover) {
+    .hero-btn-primary:hover {
+        filter: brightness(0.93);
+        transform: translateY(-2px);
+        box-shadow: 0 12px 26px rgba(184, 107, 75, 0.28);
+    }
+
+    .hero-btn-secondary:hover {
+        border-color: var(--accent-warm);
+        background: var(--bg-photo);
+        transform: translateY(-2px);
+    }
+}
+
+.hero-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero-portrait {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: 24px;
+    overflow: hidden;
+    background: var(--bg-photo);
+    box-shadow: 0 24px 54px rgba(28, 28, 25, 0.11);
+}
+
+.hero-portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+}
+
+.hero-caption {
+    margin-top: 14px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 13.5px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+/* Адаптація під планшет і телефон */
+@media (max-width: 819px) {
+    .section-fullscreen.hero.hero-editorial {
+        padding: 96px 0 36px !important;
+        text-align: center;
+    }
+
+    .hero-split {
+        grid-template-columns: 1fr;
+        gap: 26px;
+    }
+
+    .hero-visual {
+        order: -1;
+        width: 100%;
+        max-width: 220px;
+        margin: 0 auto;
+    }
+
+    .hero-portrait {
+        aspect-ratio: 4 / 4.4;
+        border-radius: 20px;
+    }
+
+    .hero-caption {
+        font-size: 12.5px;
+        margin-top: 10px;
+    }
+
+    .hero-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero-editorial h1.drift-text {
+        font-size: clamp(27px, 7.4vw, 34px) !important;
+        line-height: 1.16 !important;
+        margin-bottom: 16px !important;
+    }
+
+    .hero-editorial p.hero-text {
+        font-size: 15px !important;
+        line-height: 1.55 !important;
+        max-width: 35ch !important;
+        margin-bottom: 24px !important;
+    }
+
+    .hero-actions {
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .hero-btn-primary,
+    .hero-btn-secondary {
+        padding: 12px 22px;
+        font-size: 14px;
+    }
+}
+
+
+
+/* ========================================================= */
+/* ФІНАЛЬНЕ ВИРІВНЮВАННЯ РИТМУ, ФОТО ТА БЛОКУ ВІДГУКІВ       */
+/* ========================================================= */
+
+/* 1. Трохи ширший вступ у «З чого почати?» (лягає в 3 рівні рядки) */
+@media (min-width: 768px) {
+    .section-header > div:last-child {
+        max-width: 740px;
+    }
+}
+
+/* 2. Єдиний рівномірний ритм відступів між усіма секціями */
+#formats.section-fullscreen {
+    min-height: auto;
+    padding: 40px 0 64px;
+}
+
+.about-section {
+    padding: 72px 0;
+}
+
+.testimonials-section {
+    padding: 72px 0;
+    margin: 0 auto;
+    border-top: 1px solid var(--border-color);
+    border-bottom: none;
+}
+
+.course-section {
+    padding: 48px 0 64px;
+}
+
+.final-cta-section {
+    padding: 16px 0 64px;
+}
+
+/* 3. Вимикаємо зайвий рух (sticky) портрета в «Про автора» */
+@media (min-width: 820px) {
+    .author-photo-wrap {
+        position: static;
+        top: auto;
+    }
+}
+
+/* 4. Двоколонкова композиція «Відгуків» із помітними шарами стопки */
+.reviews-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "intro"
+        "deck"
+        "controls";
+    gap: 28px;
+}
+
+.reviews-intro {
+    grid-area: intro;
+    text-align: center;
+}
+
+.reviews-intro h2 {
+    font-size: clamp(1.9rem, 3.2vw, 2.6rem) !important;
+    line-height: 1.15;
+    margin: 0 0 14px 0;
+}
+
+.reviews-note {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin: 0 auto;
+    max-width: 36ch;
+}
+
+.reviews-layout .review-deck {
+    grid-area: deck;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+.reviews-layout .reviews-controls {
+    grid-area: controls;
+    margin-top: 0;
+    justify-content: center;
+}
+
+/* Робимо задні аркуші стопки візуально тактильнішими */
+.review-slide.is-next {
+    background: var(--bg-sage);
+    opacity: 0.95;
+    transform: translate(12px, 8px) rotate(1.8deg) scale(0.985);
+}
+
+.review-slide.is-prev {
+    background: var(--bg-photo);
+    opacity: 0.85;
+    transform: translate(-10px, 12px) rotate(-1.6deg) scale(0.97);
+}
+
+@media (min-width: 820px) {
+    .reviews-layout {
+        grid-template-columns: 0.82fr 1.18fr;
+        grid-template-rows: auto 1fr;
+        grid-template-areas:
+            "intro deck"
+            "controls deck";
+        gap: 24px 52px;
+        align-items: start;
+    }
+
+    .reviews-intro {
+        text-align: left;
+        padding-top: 8px;
+    }
+
+    .reviews-note {
+        margin: 0;
+        max-width: 32ch;
+    }
+
+    .reviews-layout .reviews-controls {
+        justify-content: flex-start;
+        align-self: start;
+    }
+
+    .reviews-layout .review-deck {
+        max-width: none;
+        margin: 0;
+    }
+}
+
+
+/* Центруємо шапку секції форматів над симетричними картками */
+#formats .section-intro {
+    text-align: center;
+}
+
+#formats .editorial-kicker {
+    justify-content: center;
+}
+
+@media (min-width: 768px) {
+    #formats .section-header {
+        align-items: center;
+        text-align: center;
+    }
+
+    #formats .section-header > div:last-child {
+        max-width: 740px;
+        margin: 0 auto;
+    }
+}
+
+.formats-grid .card.bg-photo {
+    border-color: var(--border-color);
+}
+
+
+
+/* Двоколонковий фінальний блок у єдиному ритмі сайту */
+.final-cta-card.final-cta-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: center;
+    text-align: center;
+    padding: 56px 0 32px;
+}
+
+.final-cta-copy p {
+    max-width: 48ch;
+    margin: 0 auto;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-muted);
+}
+
+.final-cta-split .cta-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+}
+
+.final-cta-split .cta-buttons > .btn {
+    width: 100%;
+}
+
+.cta-buttons-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+}
+
+.cta-buttons-row .btn {
+    padding: 13px 16px;
+    width: 100%;
+}
+
+@media (min-width: 820px) {
+    .final-cta-card.final-cta-split {
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 56px;
+        text-align: left;
+    }
+
+    .final-cta-copy p {
+        margin: 0;
+    }
+
+    .final-cta-split .cta-buttons {
+        margin: 0 0 0 auto;
+    }
+}
+
+#about,
+#reviews {
+    scroll-margin-top: 90px;
+}
+
+
+
+
+/* ========================================================= */
+/* ПОЛІРУВАННЯ: КНОПКИ, КУРС, ТЕМНА ТЕМА ТА МОБІЛЬНА ВЕРСІЯ  */
+/* ========================================================= */
+
+/* 1. Єдина капсульна форма всіх кнопок і адаптивні рамки */
+.btn {
+    border-radius: var(--radius-btn);
+}
+
+.btn-outline {
+    border-color: rgba(0, 0, 0, 0.14);
+}
+
+[data-theme="dark"] .btn-outline {
+    border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* 2. Зменшуємо заголовок курсу, щоб не перекрикував Hero */
+.course-card h2 {
+    font-size: clamp(2rem, 3.4vw, 2.8rem);
+}
+
+/* 3. Виправляємо жорсткі світлі лінії в темній темі */
+.site-footer,
+.data-list,
+.data-list li {
+    border-color: var(--border-color);
+}
+
+.draw-line::before {
+    background-color: var(--border-color);
+}
+
+.payment-close:hover {
+    background: var(--bg-sage);
+}
+
+/* 4. Прибираємо оманливу «руку» на сертифікатах, поки немає кліку */
+.qual-card[data-cert] {
+    cursor: default;
+}
+
+/* 5. Мобільна верстка: 3 картки кваліфікації і 3 роботи стовпчиком на всю ширину */
+@media (max-width: 699px) {
+    .about-section .credentials-scroll.qual-grid,
+    .about-section .credentials-scroll.works-grid {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        overflow: visible !important;
+    }
+
+    .about-section .qual-card,
+    .about-section .work-card {
+        flex: none !important;
+        width: auto !important;
+    }
+}
+
+/* 6. Мобільна верстка: стопка відгуків не вилазить за екран */
+@media (max-width: 768px) {
+    .about-section {
+        padding: 56px 0 48px !important;
+    }
+
+    .testimonials-section {
+        overflow-x: clip !important;
+    }
+
+    .reviews-layout .review-deck {
+        width: calc(100% - 20px);
+        margin: 0 auto;
+    }
+
+    .review-slide.is-next {
+        transform: translate(6px, 5px) rotate(1.3deg) scale(0.98);
+    }
+
+    .review-slide.is-prev {
+        transform: translate(-6px, 7px) rotate(-1.3deg) scale(0.96);
     }
 }

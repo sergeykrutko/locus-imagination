@@ -9,7 +9,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=4">
     <!-- Підключаємо бібліотеку для перетворення Markdown у HTML -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
@@ -41,14 +41,16 @@
     <!-- Твоя шапка сайту (повністю скопіювати з index.html) -->
     <header class="site-header">
     <a href="index.html" class="logo">Локус <i>УЯВИ</i></a>
-    
+
+
     <nav class="main-nav" id="mobile-menu">
-        <a href="index.html#formats" class="menu-link">Виміри</a>
-        <a href="index.html#rings" class="menu-link">Простори</a>
-        <a href="index.html#course" class="menu-link">Курси</a>
-        <a href="index.html#about" class="menu-link">Знайомство</a>
-        <a href="journal.html" class="menu-link">Роздуми</a>
-    </nav>
+    <a href="index.html#formats" class="menu-link">Формати</a>
+    <a href="index.html#about" class="menu-link">Про мене</a>
+    <a href="index.html#reviews" class="menu-link">Відгуки</a>
+    <a href="journal.html" class="menu-link">Роздуми</a>
+</nav>
+
+    
     
     <div class="header-actions">
         
@@ -69,7 +71,7 @@
 
     <!-- Контейнер, де з'явиться список дописів -->
     <main class="journal-container">
-    <div class="label center" style="margin-bottom: 40px; margin-top: -20px;">✧ ЖУРНАЛ ТА РОЗДУМИ</div>
+     <div style="text-align:center; margin-bottom: 40px;"><span class="editorial-kicker">Журнал та роздуми</span></div>
     
     <div class="search-wrapper">
         <input type="search" id="journal-search" class="journal-search-input" placeholder="Пошук по журналу...">
@@ -200,7 +202,7 @@
             // МАГІЯ НАВІГАТОРУ: Шукаємо сусідні тексти
             const currentIndex = journalPosts.findIndex(post => post.file === filePath);
             if (currentIndex !== -1) {
-                let navHtml = `<div class="article-navigation" style="display: flex; justify-content: space-between; margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--border-light); gap: 16px;">`;
+                let navHtml = `<div class="article-navigation" style="display: flex; justify-content: space-between; margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--border-color); gap: 16px;">`;
 
                 // Кнопка "Новіше" (попередній у масиві)
                 if (currentIndex > 0) {
